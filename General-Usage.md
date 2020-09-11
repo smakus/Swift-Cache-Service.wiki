@@ -2,31 +2,31 @@ This is a simple cache service written in swift that will cache (including de/se
 
 General NSObject, NSCoding class implementation example:
 
-`class TestObject : NSObject, NSCoding {`
+class TestObject : NSObject, NSCoding {
 
-    `func encode(with coder: NSCoder) {`
-        `coder.encode(bird, forKey: "bird")`
-        `coder.encode(dog, forKey: "dog")`
-    `}`
+    func encode(with coder: NSCoder) {
+        coder.encode(bird, forKey: "bird")
+        coder.encode(dog, forKey: "dog")
+    }
     
-    `init(bird: Int, dog:String)`
-    `{`
-        `self.bird = bird`
-        `self.dog = dog`
-        `super.init()`
-    `}`
+    init(bird: Int, dog:String)
+    {
+        self.bird = bird
+        self.dog = dog
+        super.init()
+    }
     
-    `required convenience init?(coder aDecoder: NSCoder) {`
-        `guard let k = aDecoder.decodeObject(forKey: "bird") as? Int,`
-            `let y = aDecoder.decodeObject(forKey: "dog") as? String else {`
-                `return nil`
-        `}`
-        `self.init(bird: k, dog: y)`
-    `}`
+    required convenience init?(coder aDecoder: NSCoder) {
+        guard let k = aDecoder.decodeObject(forKey: "bird") as? Int,
+            let y = aDecoder.decodeObject(forKey: "dog") as? String else {
+                return nil
+        }
+        self.init(bird: k, dog: y)
+    }
     
-    `var bird:Int!;`
-    `var dog:String!;`
-`}`
+    var bird:Int!;
+    var dog:String!;
+}
 
 Usage of cache service:
 
