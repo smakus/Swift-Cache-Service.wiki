@@ -3,6 +3,7 @@ This is a simple cache service written in swift that will cache (including de/se
 General NSObject, NSCoding class implementation example:
 
 class TestObject : NSObject, NSCoding {
+
     var bird:Int!;
     var dog:String!;
 
